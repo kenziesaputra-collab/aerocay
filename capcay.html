@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEKALA BOEMI | Luxury Design & Build Contractor</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Mewah/Serif) & Plus Jakarta Sans (Modern/Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js & OrbitControls untuk 3D Model Rumah -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            light: '#FAF7F2',
+                            main: '#F3ECE1',
+                            dark: '#E5D9C5',
+                        },
+                        tan: {
+                            light: '#C8A986',
+                            main: '#B08968',
+                            dark: '#8C6A4A',
+                        },
+                        olive: {
+                            light: '#6B7755',
+                            main: '#4A553A',
+                            dark: '#323A26',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2A27;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        #canvas-3d-container {
+            width: 100%;
+            height: 520px;
+            cursor: grab;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(74, 85, 58, 0.15);
+        }
+        #canvas-3d-container:active {
+            cursor: grabbing;
+        }
+        /* Custom Range Slider untuk Timelapse */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #4A553A;
+            border: 3px solid #FAF7F2;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #C8A986;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-olive-main selection:text-beige-light">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 bg-beige-light/90 backdrop-blur-md border-b border-beige-dark transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-olive-main text-beige-light flex items-center justify-center rounded-sm font-serif text-xl font-bold tracking-wider">
+                    SB
+                </div>
+                <div>
+                    <span class="font-luxury text-2xl font-bold tracking-widest text-olive-dark block leading-none">SEKALA BOEMI</span>
+                    <span class="text-[10px] tracking-[0.25em] text-tan-dark uppercase">Design & Build</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-olive-dark">
+                <a href="#layanan" class="hover:text-tan-main transition">Layanan</a>
+                <a href="#simulasi-3d" class="hover:text-tan-main transition">3D Desain & Timelapse</a>
+                <a href="#portofolio" class="hover:text-tan-main transition">Portofolio</a>
+                <a href="#konsultasi" class="px-5 py-2.5 bg-olive-main text-beige-light rounded-sm hover:bg-olive-dark transition shadow-sm">
+                    Konsultasi Proyek
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 md:pt-44 md:pb-32 px-6 bg-gradient-to-b from-beige-main to-beige-light">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-beige-dark/60 border border-tan-light/40 rounded-full text-xs tracking-widest uppercase text-olive-main font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-olive-main"></span>
+                    Arsitektur & Kontraktor Eksklusif
+                </div>
+                <h1 class="text-5xl md:text-7xl font-semibold text-olive-dark leading-[1.1]">
+                    Mewujudkan Ruang Hidup yang <span class="italic text-tan-dark">Selaras</span> dengan Alam & Kemewahan.
+                </h1>
+                <p class="text-base md:text-lg text-stone-600 max-w-xl leading-relaxed">
+                    Sekala Boemi menghadirkan layanan rancang bangun (*Design & Build*) kelas atas. Dari visualisasi 3D presisi hingga konstruksi berstandar tinggi dengan material terbaik.
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <a href="#simulasi-3d" class="px-7 py-3.5 bg-olive-main text-beige-light font-medium rounded-sm hover:bg-olive-dark transition flex items-center gap-2 shadow-md">
+                        <span>Jelajahi 3D & Timelapse</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#portofolio" class="px-7 py-3.5 border border-tan-main text-tan-dark font-medium rounded-sm hover:bg-tan-main hover:text-white transition">
+                        Lihat Karya Kami
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 relative">
+                <div class="relative rounded-t-full overflow-hidden border-4 border-beige-dark shadow-2xl aspect-[4/5]">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Luxury Modern Tropical House" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-olive-dark/60 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-beige-light">
+                        <p class="text-xs uppercase tracking-widest text-tan-light">Proyek Unggulan</p>
+                        <p class="font-luxury text-2xl">Villa Boemi Asri — Jakarta Selatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- LAYANAN KAMI -->
+    <section id="layanan" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs uppercase tracking-[0.25em] text-tan-dark font-semibold">Keahlian Kami</span>
+            <h2 class="text-4xl md:text-5xl font-semibold text-olive-dark mt-2">Layanan Terpadu Satu Pintu</h2>
+            <p class="text-stone-600 mt-3 text-sm md:text-base">Setiap detail dirancang dengan ketelitian tinggi dan transparansi progres di setiap tahap pembangunan.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-beige-main/70 p-8 rounded-lg border border-beige-dark hover:border-tan-main transition group">
+                <div class="w-12 h-12 bg-olive-main/10 text-olive-main rounded-lg flex items-center justify-center mb-6 group-hover:bg-olive-main group-hover:text-beige-light transition">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-olive-dark mb-3">Arsitektur & 3D BIM</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Perencanaan tata ruang, fasad tropis modern, serta pemodelan 3D interaktif sebelum batu pertama diletakkan.
+                </p>
+            </div>
+
+            <div class="bg-beige-main/70 p-8 rounded-lg border border-beige-dark hover:border-tan-main transition group">
+                <div class="w-12 h-12 bg-olive-main/10 text-olive-main rounded-lg flex items-center justify-center mb-6 group-hover:bg-olive-main group-hover:text-beige-light transition">
+                    <i data-lucide="hammer" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-olive-dark mb-3">Konstruksi & Struktur</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Pembangunan hunian mewah, vila, dan bangunan komersial dengan pengawasan insinyur sipil bersertifikat serta laporan timelapse berkala.
+                </p>
+            </div>
+
+            <div class="bg-beige-main/70 p-8 rounded-lg border border-beige-dark hover:border-tan-main transition group">
+                <div class="w-12 h-12 bg-olive-main/10 text-olive-main rounded-lg flex items-center justify-center mb-6 group-hover:bg-olive-main group-hover:text-beige-light transition">
+                    <i data-lucide="sofa" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-olive-dark mb-3">Interior & Lanskap</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Kurasi material kayu solid, batu alam, dan pencahayaan hangat yang menyatu harmonis dengan taman tropis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE 3D HOUSE & TIMELAPSE SECTION -->
+    <section id="simulasi-3d" class="py-20 px-6 bg-olive-dark text-beige-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-tan-light font-semibold">Teknologi Visualisasi</span>
+                    <h2 class="text-4xl md:text-5xl font-semibold text-beige-light mt-2">3D Desain & Timelapse Konstruksi</h2>
+                </div>
+                <p class="text-beige-dark/80 text-sm max-w-md">
+                    Putar model 3D rumah dengan mouse/sentuhan, dan geser kontrol <strong>Timelapse</strong> di bawah untuk melihat tahapan pembangunan dari lahan kosong hingga siap huni.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- 3D Viewport -->
+                <div class="lg:col-span-8 relative">
+                    <div id="canvas-3d-container" class="bg-beige-main relative">
+                        <!-- Badge Petunjuk -->
+                        <div class="absolute top-4 left-4 z-10 bg-olive-dark/80 backdrop-blur-sm text-beige-light px-3 py-1.5 rounded text-xs flex items-center gap-2 pointer-events-none">
+                            <i data-lucide="rotate-3d" class="w-4 h-4 text-tan-light"></i>
+                            <span>Klik & Geser untuk Memutar 360° • Scroll untuk Zoom</span>
+                        </div>
+                        <!-- Tombol Preset Kamera -->
+                        <div class="absolute bottom-4 right-4 z-10 flex gap-2">
+                            <button onclick="setCameraView('front')" class="px-3 py-1.5 bg-beige-light/90 text-olive-dark text-xs font-medium rounded shadow hover:bg-tan-light hover:text-white transition">Tampak Depan</button>
+                            <button onclick="setCameraView('iso')" class="px-3 py-1.5 bg-beige-light/90 text-olive-dark text-xs font-medium rounded shadow hover:bg-tan-light hover:text-white transition">Perspektif</button>
+                            <button onclick="setCameraView('top')" class="px-3 py-1.5 bg-beige-light/90 text-olive-dark text-xs font-medium rounded shadow hover:bg-tan-light hover:text-white transition">Atas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timelapse Controller Panel -->
+                <div class="lg:col-span-4 bg-olive-main/60 border border-tan-light/30 p-7 rounded-xl space-y-6">
+                    <div class="flex items-center justify-between border-b border-tan-light/20 pb-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-tan-light">Progres Pembangunan</span>
+                            <h3 id="stage-title" class="text-2xl font-semibold text-beige-light mt-1">Tahap 5: Serah Terima & Lanskap</h3>
+                        </div>
+                        <span id="stage-percent" class="text-2xl font-luxury font-bold text-tan-light">100%</span>
+                    </div>
+
+                    <p id="stage-desc" class="text-sm text-beige-dark/90 leading-relaxed min-h-[72px]">
+                        Finishing fasad kayu hangat, pemasangan kaca tempered, pencahayaan eksterior, dan penataan taman olive tropis selesai sepenuhnya.
+                    </p>
+
+                    <!-- Slider Timelapse -->
+                    <div class="space-y-2 pt-2">
+                        <div class="flex justify-between text-xs text-tan-light font-medium">
+                            <span>Bulan 1</span>
+                            <span>Bulan 3</span>
+                            <span>Bulan 6</span>
+                            <span>Bulan 8</span>
+                        </div>
+                        <input type="range" id="timelapse-slider" min="0" max="100" value="100" class="w-full">
+                    </div>
+
+                    <!-- Tombol Play/Pause Timelapse -->
+                    <div class="pt-2 flex gap-3">
+                        <button id="play-timelapse-btn" class="flex-1 py-3 bg-tan-main hover:bg-tan-light text-olive-dark font-semibold rounded-sm transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                            <span>Putar Simulasi Timelapse</span>
+                        </button>
+                    </div>
+
+                    <!-- Detail Spesifikasi -->
+                    <div class="grid grid-cols-2 gap-3 pt-4 border-t border-tan-light/20 text-xs">
+                        <div class="bg-olive-dark/50 p-3 rounded">
+                            <span class="text-tan-light block">Luas Bangunan</span>
+                            <span class="font-semibold text-base">380 m²</span>
+                        </div>
+                        <div class="bg-olive-dark/50 p-3 rounded">
+                            <span class="text-tan-light block">Estimasi Waktu</span>
+                            <span class="font-semibold text-base">8 Bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO -->
+    <section id="portofolio" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-tan-dark font-semibold">Karya Terpilih</span>
+                <h2 class="text-4xl md:text-5xl font-semibold text-olive-dark mt-2">Portofolio Sekala Boemi</h2>
+            </div>
+            <p class="text-stone-600 text-sm max-w-md mt-4 md:mt-0">
+                Perpaduan warna bumi, material alami, dan presisi struktur di setiap proyek yang kami kerjakan.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-lg aspect-[4/3] bg-beige-dark mb-4">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="Kediaman Menteng" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <span class="text-xs uppercase tracking-widest text-tan-dark">Residensial • 2025</span>
+                <h3 class="text-2xl font-semibold text-olive-dark mt-1">Kediaman Terakota & Olive</h3>
+                <p class="text-sm text-stone-600 mt-1">Menteng, Jakarta Pusat</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-lg aspect-[4/3] bg-beige-dark mb-4">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Villa Ubud" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <span class="text-xs uppercase tracking-widest text-tan-dark">Vila Privat • 2025</span>
+                <h3 class="text-2xl font-semibold text-olive-dark mt-1">Sanctuary Sekala Hills</h3>
+                <p class="text-sm text-stone-600 mt-1">Sentul, Bogor</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-lg aspect-[4/3] bg-beige-dark mb-4">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Interior Ruang Keluarga" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <span class="text-xs uppercase tracking-widest text-tan-dark">Design & Build • 2026</span>
+                <h3 class="text-2xl font-semibold text-olive-dark mt-1">Paviliun Kayu & Batu Alam</h3>
+                <p class="text-sm text-stone-600 mt-1">BSD City, Tangerang</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM KONSULTASI -->
+    <section id="konsultasi" class="py-20 px-6 bg-beige-main border-t border-beige-dark">
+        <div class="max-w-4xl mx-auto bg-beige-light p-8 md:p-14 rounded-xl shadow-lg border border-beige-dark">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-tan-dark font-semibold">Mulai Perjalanan Anda</span>
+                <h2 class="text-4xl font-semibold text-olive-dark mt-2">Konsultasikan Rencana Bangunan Anda</h2>
+                <p class="text-stone-600 text-sm mt-2">Tim arsitek dan kontraktor kami siap berdiskusi mengenai kebutuhan lahan, estimasi RAB, dan konsep 3D.</p>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-olive-dark font-semibold mb-2">Nama Lengkap</label>
+                        <input type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 bg-beige-main/50 border border-tan-light/50 rounded-sm focus:outline-none focus:border-olive-main">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-olive-dark font-semibold mb-2">Nomor WhatsApp</label>
+                        <input type="tel" required placeholder="0812-xxxx-xxxx" class="w-full px-4 py-3 bg-beige-main/50 border border-tan-light/50 rounded-sm focus:outline-none focus:border-olive-main">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-olive-dark font-semibold mb-2">Jenis Layanan</label>
+                        <select class="w-full px-4 py-3 bg-beige-main/50 border border-tan-light/50 rounded-sm focus:outline-none focus:border-olive-main">
+                            <option>Design & Build (Arsitektur + Kontraktor)</option>
+                            <option>Jasa Kontraktor Bangun Baru</option>
+                            <option>Renovasi Total Hunian Mewah</option>
+                            <option>Desain Arsitektur & 3D Visualisasi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-olive-dark font-semibold mb-2">Lokasi Lahan / Proyek</label>
+                        <input type="text" required placeholder="Contoh: Jakarta Selatan / Cibubur" class="w-full px-4 py-3 bg-beige-main/50 border border-tan-light/50 rounded-sm focus:outline-none focus:border-olive-main">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-olive-dark font-semibold mb-2">Catatan Tambahan (Luas Tanah / Kebutuhan Ruang)</label>
+                    <textarea rows="3" placeholder="Ceritakan gambaran rumah impian Anda..." class="w-full px-4 py-3 bg-beige-main/50 border border-tan-light/50 rounded-sm focus:outline-none focus:border-olive-main"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-olive-main text-beige-light font-medium tracking-wider uppercase text-sm rounded-sm hover:bg-olive-dark transition shadow-md">
+                    Jadwalkan Konsultasi Gratis
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-olive-dark text-beige-dark/80 py-12 px-6 border-t border-olive-main">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <span class="font-luxury text-2xl font-bold tracking-widest text-beige-light">SEKALA BOEMI</span>
+                <p class="text-xs text-tan-light mt-1">Luxury Architectural Design & General Contractor</p>
+            </div>
+            <div class="text-xs text-center md:text-right space-y-1">
+                <p>Jl. Kemang Raya No. 88, Jakarta Selatan</p>
+                <p>Email: halo@sekalaboemi.id • Telp: (021) 789-4512</p>
+                <p class="pt-2 text-beige-dark/50">&copy; 2026 Sekala Boemi. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK 3D MODEL RUMAH & TIMELAPSE -->
+    <script>
+        // Inisialisasi Icons
+        lucide.createIcons();
+
+        // Setup Scene Three.js
+        const container = document.getElementById('canvas-3d-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#EAE1D3'); // Warna Beige hangat untuk langit/latar
+
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.set(14, 9, 15);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // OrbitControls agar user bisa memutar & zoom 3D rumah
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 - 0.05; // Agar kamera tidak tembus bawah tanah
+
+        // Pencahayaan (Warm Sunlight)
+        const ambientLight = new THREE.AmbientLight(0xfff8ee, 0.65);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xfff2dc, 0.9);
+        dirLight.position.set(15, 22, 12);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        // Material Warna Sekala Boemi (Beige, Coklat Terang Mewah, Olive Green)
+        const matTanah = new THREE.MeshStandardMaterial({ color: 0xDFD3C3, roughness: 0.9 });
+        const matFondasi = new THREE.MeshStandardMaterial({ color: 0x8E857B, roughness: 0.8 });
+        const matDindingBeige = new THREE.MeshStandardMaterial({ color: 0xF7F2EA, roughness: 0.5 });
+        const matKayuCoklat = new THREE.MeshStandardMaterial({ color: 0xB08968, roughness: 0.4 });
+        const matAtapOlive = new THREE.MeshStandardMaterial({ color: 0x3D4730, roughness: 0.6 });
+        const matKaca = new THREE.MeshPhysicalMaterial({ 
+            color: 0x9BB0A5, transparent: true, opacity: 0.55, roughness: 0.1, metalness: 0.2 
+        });
+        const matTamanOlive = new THREE.MeshStandardMaterial({ color: 0x556343, roughness: 0.8 });
+        const matKolam = new THREE.MeshStandardMaterial({ color: 0x7BA39B, roughness: 0.2 });
+
+        // Grup Tahapan Pembangunan (Untuk Timelapse)
+        const stage1Group = new THREE.Group(); // Fondasi & Lantai Dasar
+        const stage2Group = new THREE.Group(); // Struktur & Dinding Lantai 1
+        const stage3Group = new THREE.Group(); // Struktur Lantai 2 & Aksen Coklat
+        const stage4Group = new THREE.Group(); // Atap & Kaca Jendela
+        const stage5Group = new THREE.Group(); // Lanskap Taman Olive, Kolam & Pagar
+
+        scene.add(stage1Group, stage2Group, stage3Group, stage4Group, stage5Group);
+
+        // Lahan Dasar (Selalu terlihat)
+        const ground = new THREE.Mesh(new THREE.BoxGeometry(22, 0.4, 22), matTanah);
+        ground.position.y = -0.2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // --- TAHAP 1: FONDASI ---
+        const fondasi = new THREE.Mesh(new THREE.BoxGeometry(11, 0.5, 9), matFondasi);
+        fondasi.position.set(-1, 0.25, 0);
+        fondasi.castShadow = true;
+        fondasi.receiveShadow = true;
+        stage1Group.add(fondasi);
+
+        // --- TAHAP 2: DINDING LANTAI 1 ---
+        const lantai1 = new THREE.Mesh(new THREE.BoxGeometry(10, 3.2, 8), matDindingBeige);
+        lantai1.position.set(-1, 2.1, 0);
+        lantai1.castShadow = true;
+        lantai1.receiveShadow = true;
+        stage2Group.add(lantai1);
+
+        // Pilar Teras Coklat Terang
+        const pilar1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 3.2, 0.4), matKayuCoklat);
+        pilar1.position.set(3.8, 2.1, 3.8);
+        const pilar2 = pilar1.clone();
+        pilar2.position.set(3.8, 2.1, -3.8);
+        stage2Group.add(pilar1, pilar2);
+
+        // --- TAHAP 3: LANTAI 2 & FASAD KAYU MEWAH ---
+        const lantai2 = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3, 7.5), matDindingBeige);
+        lantai2.position.set(-1.5, 5.2, -0.2);
+        lantai2.castShadow = true;
+        stage3Group.add(lantai2);
+
+        // Aksen Kisi-Kisi Kayu Coklat Terang di Lantai 2
+        const aksenKayu = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 7.7), matKayuCoklat);
+        aksenKayu.position.set(1.2, 5.2, -0.2);
+        aksenKayu.castShadow = true;
+        stage3Group.add(aksenKayu);
+
+        // Balkon Coklat
+        const balkon = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.3, 7.5), matKayuCoklat);
+        balkon.position.set(3.5, 3.7, -0.2);
+        stage3Group.add(balkon);
+
+        // --- TAHAP 4: ATAP MODERN & KACA ---
+        const atapUtama = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.45, 9), matAtapOlive);
+        atapUtama.position.set(-1.2, 6.9, -0.2);
+        atapUtama.castShadow = true;
+        stage4Group.add(atapUtama);
+
+        const kanopiBawah = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.3, 8.6), matAtapOlive);
+        kanopiBawah.position.set(3.2, 3.7, 0);
+        stage4Group.add(kanopiBawah);
+
+        // Kaca Besar Lantai 1 & 2
+        const kacaBawah = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.4, 5.5), matKaca);
+        kacaBawah.position.set(4.02, 1.9, 0);
+        const kacaAtas = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.2, 3.5), matKaca);
+        kacaAtas.position.set(2.82, 5.2, 1.5);
+        stage4Group.add(kacaBawah, kacaAtas);
+
+        // --- TAHAP 5: TAMAN OLIVE, KOLAM RENANG & FINISHING ---
+        const rumput = new THREE.Mesh(new THREE.BoxGeometry(6, 0.15, 14), matTamanOlive);
+        rumput.position.set(6.5, 0.08, 0);
+        rumput.receiveShadow = true;
+        stage5Group.add(rumput);
+
+        const kolam = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.2, 6.5), matKolam);
+        kolam.position.set(6.2, 0.12, -2);
+        stage5Group.add(kolam);
+
+        // Pohon-pohon Olive Stylized
+        function buatPohon(x, z) {
+            const pohon = new THREE.Group();
+            const batang = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.4), matKayuCoklat);
+            batang.position.y = 0.7;
+            const daun = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95), matAtapOlive);
+            daun.position.y = 1.8;
+            daun.castShadow = true;
+            pohon.add(batang, daun);
+            pohon.position.set(x, 0, z);
+            return pohon;
+        }
+        stage5Group.add(buatPohon(7.5, 4.5), buatPohon(6.2, 5.8), buatPohon(-6.5, 5.5));
+
+        // Logika Update Timelapse
+        const slider = document.getElementById('timelapse-slider');
+        const stageTitle = document.getElementById('stage-title');
+        const stageDesc = document.getElementById('stage-desc');
+        const stagePercent = document.getElementById('stage-percent');
+
+        const stagesInfo = [
+            {
+                max: 20,
+                title: "Tahap 1: Pembersihan Lahan & Fondasi",
+                desc: "Pematangan lahan, pengukuran titik koordinat, dan pengecoran struktur fondasi beton bertulang tahan gempa."
+            },
+            {
+                max: 40,
+                title: "Tahap 2: Struktur & Dinding Lantai 1",
+                desc: "Pembangunan kolom utama, dinding bata ringan presisi, serta pemasangan pilar struktur teras depan."
+            },
+            {
+                max: 65,
+                title: "Tahap 3: Struktur Lantai 2 & Fasad Kayu",
+                desc: "Pengecoran dak lantai dua, pembentukan ruang kamar utama, dan pemasangan rangka kisi-kisi coklat terang."
+            },
+            {
+                max: 85,
+                title: "Tahap 4: Pemasangan Atap & Kaca",
+                desc: "Konstruksi atap datar modern berwarna olive gelap serta instalasi kusen aluminium dan kaca tempered."
+            },
+            {
+                max: 100,
+                title: "Tahap 5: Serah Terima & Lanskap",
+                desc: "Finishing fasad kayu hangat, pencahayaan eksterior, pembuatan kolam refleksi, dan penataan taman olive tropis."
+            }
+        ];
+
+        function updateTimelapse(val) {
+            const v = parseInt(val);
+            stagePercent.innerText = v + "%";
+
+            stage1Group.visible = v >= 5;
+            stage2Group.visible = v >= 25;
+            stage3Group.visible = v >= 45;
+            stage4Group.visible = v >= 70;
+            stage5Group.visible = v >= 90;
+
+            const currentStage = stagesInfo.find(s => v <= s.max) || stagesInfo[4];
+            stageTitle.innerText = currentStage.title;
+            stageDesc.innerText = currentStage.desc;
+        }
+
+        slider.addEventListener('input', (e) => updateTimelapse(e.target.value));
+
+        // Fitur Auto-Play Timelapse
+        let isPlaying = false;
+        let playInterval;
+        const playBtn = document.getElementById('play-timelapse-btn');
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                clearInterval(playInterval);
+                isPlaying = false;
+                playBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Putar Simulasi Timelapse</span>`;
+                lucide.createIcons();
+            } else {
+                isPlaying = true;
+                if (parseInt(slider.value) >= 100) slider.value = 0;
+                playBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Jeda Simulasi</span>`;
+                lucide.createIcons();
+
+                playInterval = setInterval(() => {
+                    let current = parseInt(slider.value);
+                    if (current < 100) {
+                        slider.value = current + 1;
+                        updateTimelapse(slider.value);
+                    } else {
+                        clearInterval(playInterval);
+                        isPlaying = false;
+                        playBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Putar Ulang Timelapse</span>`;
+                        lucide.createIcons();
+                    }
+                }, 70);
+            }
+        });
+
+        // Preset Sudut Kamera 3D
+        function setCameraView(view) {
+            if (view === 'front') camera.position.set(18, 5, 0);
+            if (view === 'iso') camera.position.set(14, 9, 15);
+            if (view === 'top') camera.position.set(0.1, 22, 0.1);
+            controls.update();
+        }
+
+        // Render Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsif saat ukuran layar berubah
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("Terima kasih! Permintaan konsultasi Anda telah diterima oleh tim arsitek Sekala Boemi. Kami akan segera menghubungi Anda via WhatsApp.");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
